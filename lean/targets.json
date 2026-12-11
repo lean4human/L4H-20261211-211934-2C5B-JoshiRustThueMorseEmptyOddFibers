@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-211934-2C5B-JoshiRustThueMorseEmptyOddFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, define the set of odd differences that give maximum length $n$ by\n$$\nD_n=\\{d\\in\\mathbb{Z}_{\\ge 1}: d\\text{ is odd and } A_t(d)=n\\}.\n$$\nLet $E=\\{n\\in\\mathbb{Z}_{\\ge 1}:D_n=\\varnothing\\}$ be the set of missing lengths. Is $E$ infinite, or is $E=\\{1,3\\}$? Determine which of these alternatives holds, or show that both fail.",
+          "title": "Missing Thue–Morse progression maxima at odd differences",
+          "value": "The question asks whether the maximum monochromatic progression lengths omitted at all positive odd differences form an infinite set or consist exactly of lengths one and three."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $D_n$ 为使最大长度恰好等于 $n$ 的奇公差集合，即\n$$\nD_n=\\{d\\in\\mathbb{Z}_{\\ge 1}:d\\text{ 为奇数且 } A_t(d)=n\\}.\n$$\n令 $E=\\{n\\in\\mathbb{Z}_{\\ge 1}:D_n=\\varnothing\\}$ 为缺失的长度集合。$E$ 是否为无限集，还是恰好满足 $E=\\{1,3\\}$？请确定哪个情形成立，或证明两者都不成立。",
+          "title": "Thue–Morse 字在奇公差下缺失的单色等差数列最大长度",
+          "value": "本问考察所有正奇公差都无法取到的单色等差数列最大长度，询问这些长度是否有无穷多个，还是恰好只有一和三。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gandhar Joshi",
+          "Dan Rust"
+        ],
+        "locator": "Section Three dot Two dot One, the first sentence of Question Three dot Seven, on page seven of arXiv version two.",
+        "path": "README.md",
+        "prior_credit": "Gandhar Joshi and Dan Rust posed the question, excluded lengths one and three by Proposition Three dot Three, and recorded the first seven values in Table One. They credited Ibai Aedo, Uwe Grimm, Yasushi Nagai and Petra Staynova for invariance of the maximum length under doubling the difference and for an earlier lower bound.",
+        "revision": "dc4a797e006632604e8f37c3109db2bc36d38c1d",
+        "sha256": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c"
+      },
+      "state": "preparing",
+      "target_digest": "c6f8b99d1b9e28e972373ae23e5962833fa9de0bc19fc6a955a8deb8b46cea57"
+    }
+  }
 }
