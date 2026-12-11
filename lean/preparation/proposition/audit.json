@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the recursive base is false. A zero bit preserves the previous parity and a one bit flips it.",
+      "clause": "thue-morse-word",
+      "conclusion": "The resulting letter at each index is the parity of the number of ones in its binary expansion.",
+      "definitions": "Binary recursion starts at the false letter and toggles its parity for a one bit. Figure One and Example Two dot Ten give the same word by a two-state automaton and the substitution.",
+      "dependencies": "The Lean fragment uses natural binary recursion and Boolean inequality from Mathlib. The parity correspondence comes from the original Thue–Morse automaton in Figure One.",
+      "hypotheses": "The word is fixed at the outset and the input index belongs to the full nonnegative integer domain.",
+      "nonvacuity": "The indexing includes zero and both letters occur, with the first two letters zero and one.",
+      "quantifiers": "The same Boolean letter is defined at every natural index and is used at every starting position and progression offset.",
+      "scope_and_credit": "Joshi and Rust specify the standard Thue–Morse word in Example Two dot Ten. The audit uses that fixed word for their first subquestion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the sole offset is zero. The helper also admits a vacuous length zero, whose upper bound adds no condition on a natural maximum.",
+      "clause": "monochromatic-progression",
+      "conclusion": "Every position of the length under consideration has the same letter as the starting position, with either letter permitted.",
+      "definitions": "The Lean index is the start plus offset times the difference. Equality to the initial letter is equivalent to the chain of equal letters in Definition Two dot Two.",
+      "dependencies": "The helper uses the fixed Boolean word, natural multiplication and addition, and equality of letters as in Definition Two dot Two.",
+      "hypotheses": "Starts and offsets are nonnegative by their natural number type. The missing set quantifies over positive differences and positive candidate maxima.",
+      "nonvacuity": "A length-one progression is always attained at a nonnegative start, so comparison lengths include genuine progressions.",
+      "quantifiers": "For each candidate start and length the offset condition is universal over all natural offsets strictly below the length.",
+      "scope_and_credit": "This clause encodes Joshi and Rust's progression definition and allows all starts. Earliest starts are investigated in a different conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a difference without a finite maximum, no candidate positive length satisfies the conjunction. This agrees with the positive infinity convention in Definition Two dot Three.",
+      "clause": "global-attained-maximum",
+      "conclusion": "The conjunction holds precisely when the candidate positive length is the global finite maximum at that difference.",
+      "definitions": "Pairing attainment with a universal upper bound is exactly the finite maximum of the lengths occurring at the fixed difference.",
+      "dependencies": "The upper bound and witness both use the same progression predicate. The finite equality test needs no explicit extended number type.",
+      "hypotheses": "The maximum is compared only at a positive difference in the fiber, and the queried length is a positive integer. The start and its letter are otherwise unrestricted.",
+      "nonvacuity": "The lower bound supplied by an attained length of one precludes an empty family of lengths. Proposition Three dot Three gives a finite attained maximum of two at difference one.",
+      "quantifiers": "There is an existential start attaining the candidate length, and every start and every progression length at that same difference is subject to the upper bound.",
+      "scope_and_credit": "Definition Two dot Three and Remark Two dot Four fix the all-start maximum. The original question requires only equality of that maximum to a positive integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded as a length and as a difference. A fiber with one difference is nonempty, as is any infinite fiber. Only the empty fiber receives negative infinity.",
+      "clause": "empty-odd-fiber",
+      "conclusion": "The resulting set of natural numbers contains precisely the positive lengths with an empty fiber of positive odd differences.",
+      "definitions": "The defining set of positive odd differences with the specified maximum is empty exactly when the paper's maximal odd difference has the value negative infinity.",
+      "dependencies": "Membership depends on the existential difference test and the attained maximum predicate. Its interpretation uses the explicit page six convention for empty fibers.",
+      "hypotheses": "The length is positive. Any prospective difference must be positive and odd and must satisfy the global exact maximum predicate.",
+      "nonvacuity": "Proposition Three dot Three excludes lengths one and three. It supplies a difference realizing length two and the table supplies further realized lengths.",
+      "quantifiers": "The target ranges over positive lengths. At each length it denies existence of a positive odd difference at which that exact maximum occurs.",
+      "scope_and_credit": "This is the empty-fiber portion of Joshi and Rust's Question Three dot Seven. The next sentence instead counts lengths whose fibers are infinite.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair contains exactly one and three, and the source excludes both values. Thus a refutation would require at least one additional missing length in a finite missing set.",
+      "clause": "two-alternatives",
+      "conclusion": "The positive direction asserts the disjunction of infinity and equality to the pair. A refutation gives a finite missing set different from that pair.",
+      "definitions": "Set infinitude and extensional equality express the two source alternatives for the same set of lengths defined by empty odd fibers.",
+      "dependencies": "The conclusion uses Mathlib's set infinitude and finite pair notation, together with the preceding definition of the missing lengths.",
+      "hypotheses": "Both alternatives use the same globally defined maximum and the same positive length and odd difference restrictions. They have no further hypotheses.",
+      "nonvacuity": "The first seven values leave the behavior at larger lengths open. The two alternatives are mutually exclusive and the source data do not decide the disjunction.",
+      "quantifiers": "Set infinitude is a property of the entire set of missing lengths. The equality alternative fixes membership at every natural length.",
+      "scope_and_credit": "The complete disjunction comes from the first sentence of Question Three dot Seven. The statements on infinite fibers and finite positive maxima of fibers are separate subquestions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5748aa171bef420deec728bdf3042b1ccca00c5854d1a17f3d7fc7f324d51c52",
+  "repository": "lean4human/L4H-20261211-211934-2C5B-JoshiRustThueMorseEmptyOddFibers",
+  "reviewer_operation": "site-review-9hP28Nq2wzzYeilRLSlYTUvdUkB4hWmw6_H6om71CyM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire first sentence of Joshi and Rust's Question Three dot Seven is represented. The clauses cover the Thue–Morse word and every progression index, attainment and the all-start upper bound, the positive odd differences whose exact maximum equals the queried positive length, and the two alternatives for the set of empty fibers. Page six explicitly identifies empty fibers with negative infinity. No requirement about an earliest start or a nonempty fiber occurs in the first sentence. The bound and examples already proved in the source establish the small cases without deciding the full disjunction.",
+  "source_digest": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c",
+  "target_id": "proposition"
+}
