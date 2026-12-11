@@ -24,6 +24,30 @@
           "value": "本问考察所有正奇公差都无法取到的单色等差数列最大长度，询问这些长度是否有无穷多个，还是恰好只有一和三。"
         }
       },
+      "review": {
+        "boundary_cases": "Length zero is excluded from the missing set. A formal zero-length progression is vacuous and only adds a redundant upper bound of zero. For difference one the maximum is two. Larger positive odd differences reach length at least four. When a difference has no finite maximum it belongs to no fiber of finite lengths.",
+        "correspondence": {
+          "conclusion": "The target asks whether the set of missing positive lengths is infinite or equal to the two element set containing one and three. Proving the target establishes an alternative. Refuting it establishes that the set is finite and differs from that pair.",
+          "correspondence": "The binary recursion gives the parity letter. The succession test uses the zero-based progression indices. Exact maximality asserts attainment with an upper bound at every start. A positive length is missing when the corresponding existential witness for the difference fails.",
+          "definitions": "Definitions Two dot Two and Two dot Three specify the single letter along a progression and the maximum over every start. Figure One and Example Two dot Ten fix the word. The definition of the maximal odd difference assigns negative infinity precisely to empty fibers.",
+          "hypotheses": "The progression difference and the target length are positive integers, and the difference is odd in a fiber. A start is a nonnegative integer and either letter can occur. The maximum is taken before a difference can enter a fiber.",
+          "reviewer": "site-review-9hP28Nq2wzzYeilRLSlYTUvdUkB4hWmw6_H6om71CyM",
+          "scope": "The registered source is the first sentence of Joshi and Rust's Question Three dot Seven on page seven of arXiv version two. The next sentence concerns infinite fibers. The separate registration for the final sentence concerns finite nonempty fibers.",
+          "source_statement": "The first sentence of Question Three dot Seven asks whether infinitely many positive lengths have an empty fiber of positive odd differences, or whether one and three are the only lengths with an empty fiber."
+        },
+        "dependencies": "The source interpretation uses the word from Figure One and Example Two dot Ten, Definitions Two dot Two and Two dot Three, and the page six convention for an empty fiber. The Lean target uses Mathlib for binary recursion, parity and sets, and the proposition carries its definitions locally.",
+        "domains": "Natural number starts and offsets encode precisely the nonnegative indices in the source. The explicit positivity tests on lengths and differences follow the positive integer convention for both quantities.",
+        "evidence": {
+          "audit_sha256": "87ee5a5b1249c4492cace1a740ef07b004398988b9f4cd5c8fdc7e801b9c6714",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5748aa171bef420deec728bdf3042b1ccca00c5854d1a17f3d7fc7f324d51c52"
+        },
+        "nonvacuity": "The source proves that lengths one and three are absent and that length two occurs at difference one. Table One gives further nonempty fibers. These facts supply boundary examples and leave the extent of the missing set open.",
+        "preparer": "site-publication-dc4a797e006632604e8f37c3109db2bc36d38c1d",
+        "reviewer": "site-review-9hP28Nq2wzzYeilRLSlYTUvdUkB4hWmw6_H6om71CyM",
+        "source_sha256": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c",
+        "target_digest": "c6f8b99d1b9e28e972373ae23e5962833fa9de0bc19fc6a955a8deb8b46cea57"
+      },
       "source": {
         "authors": [
           "Gandhar Joshi",
@@ -35,7 +59,7 @@
         "revision": "dc4a797e006632604e8f37c3109db2bc36d38c1d",
         "sha256": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c6f8b99d1b9e28e972373ae23e5962833fa9de0bc19fc6a955a8deb8b46cea57"
     }
   }

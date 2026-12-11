@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $t=(t_i)_{i\\ge 0}$ be the Thue–Morse word. Its letter $t_i$ is the parity of the number of ones in the binary expansion of $i$, with $t_0=0$.",
+      "id": "thue-morse-word",
+      "lean_fragment": "  let word : Nat → Bool := Nat.binaryRec false fun bit _ parity => bit != parity",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, a monochromatic arithmetic progression of length $\\ell\\ge 1$ and difference $d$ starts at an integer $s\\ge 0$ if $t_{s+jd}=t_s$ for every integer $0\\le j<\\ell$.",
+      "id": "monochromatic-progression",
+      "lean_fragment": "  let hasProgression (d start length : Nat) : Prop :=\n    ∀ j < length, word (start + j * d) = word start",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_t(d)$ be the maximum length over all such starts, allowing either letter. As in the source, set $A_t(d)=\\infty$ if there is no finite maximum.",
+      "id": "global-attained-maximum",
+      "lean_fragment": "  let exactMax (d n : Nat) : Prop :=\n    (∃ start : Nat, hasProgression d start n) ∧\n      (∀ start length : Nat, hasProgression d start length → length ≤ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, define the set of odd differences that give maximum length $n$ by\n$$\nD_n=\\{d\\in\\mathbb{Z}_{\\ge 1}: d\\text{ is odd and } A_t(d)=n\\}.\n$$\nLet $E=\\{n\\in\\mathbb{Z}_{\\ge 1}:D_n=\\varnothing\\}$ be the set of missing lengths.",
+      "id": "empty-odd-fiber",
+      "lean_fragment": "  let missing : Set Nat :=\n    {n | 0 < n ∧ ¬ (∃ d : Nat, 0 < d ∧ Odd d ∧ exactMax d n)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $E$ infinite, or is $E=\\{1,3\\}$? Determine which of these alternatives holds, or show that both fail.",
+      "id": "two-alternatives",
+      "lean_fragment": "  Set.Infinite missing ∨ missing = ({1, 3} : Set Nat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dc4a797e006632604e8f37c3109db2bc36d38c1d",
+  "reading": {
+    "en": {
+      "contribution": "The formal target checks that a maximum is attained and bounds every progression at the same difference. It asks whether the set of positive lengths never realized as such maxima is infinite or consists exactly of one and three.",
+      "credit": "Gandhar Joshi and Dan Rust posed the first question in Question Three dot Seven and report the first seven values in Table One. They prove the strengthened odd difference lower bound proposed by Ibai Aedo, Uwe Grimm, Yasushi Nagai and Petra Staynova, who had proved an earlier lower bound and invariance under doubling the difference.",
+      "motivation": "The first few exact progression maxima leave lengths one and three missing from all positive odd differences. Joshi and Rust ask whether infinitely many lengths are missing or whether these are the only two.",
+      "statement": "For each positive integer $n$, define the set of odd differences that give maximum length $n$ by\n$$\nD_n=\\{d\\in\\mathbb{Z}_{\\ge 1}: d\\text{ is odd and } A_t(d)=n\\}.\n$$\nLet $E=\\{n\\in\\mathbb{Z}_{\\ge 1}:D_n=\\varnothing\\}$ be the set of missing lengths. Is $E$ infinite, or is $E=\\{1,3\\}$? Determine which of these alternatives holds, or show that both fail.",
+      "title": "Missing Thue–Morse progression maxima at odd differences"
+    },
+    "zh": {
+      "contribution": "形式化目标要求最大长度由某个起点实际取得，同时约束同一公差下所有起点的数列长度。待判定的是未被任何正奇公差取到的正长度是否有无穷多个，或是否恰好只有一和三。",
+      "credit": "Gandhar Joshi 与 Dan Rust 在问题三点七的第一句提出此问，并在表一列出前七个值。Ibai Aedo、Uwe Grimm、Yasushi Nagai 与 Petra Staynova 先前证明了最大长度在公差加倍时保持不变，并给出了奇公差下的较弱下界。原论文作者证明了这四位作者提出的加强下界。",
+      "motivation": "对每个正奇公差，考察 Thue–Morse 字中单色等差数列的全局最大长度。已知长度一和三无法成为这样的最大值，原作者追问缺失长度是否有无穷多个，或恰好只有这两个。",
+      "statement": "对每个正整数 $n$，令 $D_n$ 为使最大长度恰好等于 $n$ 的奇公差集合，即\n$$\nD_n=\\{d\\in\\mathbb{Z}_{\\ge 1}:d\\text{ 为奇数且 } A_t(d)=n\\}.\n$$\n令 $E=\\{n\\in\\mathbb{Z}_{\\ge 1}:D_n=\\varnothing\\}$ 为缺失的长度集合。$E$ 是否为无限集，还是恰好满足 $E=\\{1,3\\}$？请确定哪个情形成立，或证明两者都不成立。",
+      "title": "Thue–Morse 字在奇公差下缺失的单色等差数列最大长度"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-211934-2C5B-JoshiRustThueMorseEmptyOddFibers",
+  "review_scope": {
+    "boundary_cases": "Length zero is excluded from the missing set. A formal zero-length progression is vacuous and only adds a redundant upper bound of zero. For difference one the maximum is two. Larger positive odd differences reach length at least four. When a difference has no finite maximum it belongs to no fiber of finite lengths.",
+    "correspondence": {
+      "conclusion": "The target asks whether the set of missing positive lengths is infinite or equal to the two element set containing one and three. Proving the target establishes an alternative. Refuting it establishes that the set is finite and differs from that pair.",
+      "correspondence": "The binary recursion gives the parity letter. The succession test uses the zero-based progression indices. Exact maximality asserts attainment with an upper bound at every start. A positive length is missing when the corresponding existential witness for the difference fails.",
+      "definitions": "Definitions Two dot Two and Two dot Three specify the single letter along a progression and the maximum over every start. Figure One and Example Two dot Ten fix the word. The definition of the maximal odd difference assigns negative infinity precisely to empty fibers.",
+      "hypotheses": "The progression difference and the target length are positive integers, and the difference is odd in a fiber. A start is a nonnegative integer and either letter can occur. The maximum is taken before a difference can enter a fiber.",
+      "reviewer": "site-review-9hP28Nq2wzzYeilRLSlYTUvdUkB4hWmw6_H6om71CyM",
+      "scope": "The registered source is the first sentence of Joshi and Rust's Question Three dot Seven on page seven of arXiv version two. The next sentence concerns infinite fibers. The separate registration for the final sentence concerns finite nonempty fibers.",
+      "source_statement": "The first sentence of Question Three dot Seven asks whether infinitely many positive lengths have an empty fiber of positive odd differences, or whether one and three are the only lengths with an empty fiber."
+    },
+    "dependencies": "The source interpretation uses the word from Figure One and Example Two dot Ten, Definitions Two dot Two and Two dot Three, and the page six convention for an empty fiber. The Lean target uses Mathlib for binary recursion, parity and sets, and the proposition carries its definitions locally.",
+    "domains": "Natural number starts and offsets encode precisely the nonnegative indices in the source. The explicit positivity tests on lengths and differences follow the positive integer convention for both quantities.",
+    "nonvacuity": "The source proves that lengths one and three are absent and that length two occurs at difference one. Table One gives further nonempty fibers. These facts supply boundary examples and leave the extent of the missing set open.",
+    "preparer": "site-publication-dc4a797e006632604e8f37c3109db2bc36d38c1d",
+    "reviewer": "site-review-9hP28Nq2wzzYeilRLSlYTUvdUkB4hWmw6_H6om71CyM",
+    "source_sha256": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c",
+    "target_digest": "c6f8b99d1b9e28e972373ae23e5962833fa9de0bc19fc6a955a8deb8b46cea57"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gandhar Joshi",
+      "Dan Rust"
+    ],
+    "locator": "Section Three dot Two dot One, the first sentence of Question Three dot Seven, on page seven of arXiv version two.",
+    "path": "README.md",
+    "prior_credit": "Gandhar Joshi and Dan Rust posed the question, excluded lengths one and three by Proposition Three dot Three, and recorded the first seven values in Table One. They credited Ibai Aedo, Uwe Grimm, Yasushi Nagai and Petra Staynova for invariance of the maximum length under doubling the difference and for an earlier lower bound.",
+    "revision": "dc4a797e006632604e8f37c3109db2bc36d38c1d",
+    "sha256": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c"
+  },
+  "source_digest": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c",
+  "sources": {
+    "README.md": {
+      "sha256": "20ef3c547bb186a397445a2de71fed22c3cdcc436322ddd4621c00dfd417149c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let word : Nat → Bool := Nat.binaryRec false fun bit _ parity => bit != parity\n  let hasProgression (d start length : Nat) : Prop :=\n    ∀ j < length, word (start + j * d) = word start\n  let exactMax (d n : Nat) : Prop :=\n    (∃ start : Nat, hasProgression d start n) ∧\n      (∀ start length : Nat, hasProgression d start length → length ≤ n)\n  let missing : Set Nat :=\n    {n | 0 < n ∧ ¬ (∃ d : Nat, 0 < d ∧ Odd d ∧ exactMax d n)}\n  Set.Infinite missing ∨ missing = ({1, 3} : Set Nat)\n",
+    "state": "preparing",
+    "target_digest": "c6f8b99d1b9e28e972373ae23e5962833fa9de0bc19fc6a955a8deb8b46cea57"
+  },
+  "target_id": "proposition"
+}
